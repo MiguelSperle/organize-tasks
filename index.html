@@ -1172,7 +1172,7 @@
             tasks = core.upsertTask(tasks, { ...task, status: core.nextStatus(task.status) });
             persist();
             render();
-            showToast('Status updated');
+            showToast('Task status updated');
           });
 
           // Edit / delete actions
