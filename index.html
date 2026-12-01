@@ -1164,7 +1164,7 @@
           const status = document.createElement('button');
           status.type = 'button';
           status.className = `status-pill status-${task.status.replaceAll(' ', '-')}`;
-          status.dataset.testid = 'task-status-bagde';
+          status.dataset.testid = 'task-status-badge';
           status.textContent = task.status;
           status.setAttribute('aria-label', `Change status of ${task.title}; current: ${task.status}`);
           status.title = 'Click to advance the status';
