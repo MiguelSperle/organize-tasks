@@ -1188,12 +1188,10 @@
           remove.className = 'delete';
           remove.textContent = 'Delete';
           remove.addEventListener('click', () => {
-            if (window.confirm(`Delete task “${task.title}”?`)) {
-              tasks = core.deleteTask(tasks, task.id);
-              persist();
-              render();
-              showToast('Task deleted');
-            }
+            tasks = core.deleteTask(tasks, task.id);
+            persist();
+            render();
+            showToast('Task deleted');
           });
 
           actions.append(edit, remove);
