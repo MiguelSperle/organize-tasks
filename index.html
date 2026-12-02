@@ -727,7 +727,7 @@
         if (!input || typeof input !== 'object') throw new TypeError('Invalid task');
 
         const title = String(input.title ?? '').trim();
-        if (!title) throw new Error('Enter a title for the task');
+        if (!title) throw new Error('Title is required');
         if (title.length > 100) throw new Error('The title must be at most 100 characters');
 
         const rawStatus = LEGACY_STATUSES[input.status] || input.status;
