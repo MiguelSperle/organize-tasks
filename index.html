@@ -613,7 +613,7 @@
         <span class="brand-mark">✓</span>
         <span>Organize<span class="brand-light">Tasks</span></span>
       </a>
-      <div class="account-controls"><span class="user-name" id="user-name"></span><button class="button button-secondary" id="logout-button" type="button">Log out</button><span class="local-badge"><span class="dot"></span> Saved on this device</span></div>
+      <div class="account-controls"><span class="user-name" id="user-name"></span><span class="local-badge"><span class="dot"></span> Saved on this device</span></div>
     </div>
   </header>
 
@@ -896,12 +896,6 @@
         window.dispatchEvent(new Event('task-tracker-auth-changed'));
         navigate('/manage-tasks');
       }
-      function signOut() {
-        currentUser = null;
-        deleteCookie(SESSION_COOKIE);
-        form.reset();
-        navigate('/login');
-      }
 
       // ---------- Accepted values shown under the form ----------
       function renderAcceptedValues(registering) {
@@ -954,7 +948,6 @@
       }
 
       $('#auth-switch').addEventListener('click', () => navigate(mode === 'login' ? '/register' : '/login'));
-      $('#logout-button').addEventListener('click', signOut);
       document.querySelectorAll('a.brand').forEach(link => link.addEventListener('click', event => {
         event.preventDefault();
         navigate(currentUser ? '/manage-tasks' : '/login');
